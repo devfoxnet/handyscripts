@@ -27,4 +27,6 @@ Alternatives using standard commands:
 `for user in $(cut -f1 -d: /etc/passwd); do echo $user; crontab -u $user -l; done`
 
 #### Map internal to external IPs using canhazip:
+```
 for i in $(ip a|grep 172.|sort -t . -k 3,3n -k 4,4n|awk '{print $2}'|sed "s/\/.*//"); do echo "$i <-> `curl -s --interface $i icanhazip.com`";done
+```
